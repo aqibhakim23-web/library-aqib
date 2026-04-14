@@ -1,35 +1,26 @@
-<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Perpustakaan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<div class="container">
-<h2>Registrasi User</h2>
+<h2>Login</h2>
 
-<form action="proses_register.php" method="POST">
-    <input type="text" name="username" placeholder="Username" required>
-    <input type="password" name="password" placeholder="Password" required>
+<form method="POST" action="proses_login.php">
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br><br>
 
-    <select name="role">
-        <option value="user">User</option>
-        <option value="admin">Admin</option>
-    </select>
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
 
-    <button type="submit">Daftar</button>
+    <button type="submit">Login</button>
 </form>
 
-<a href="login.php" class="back">Kembali ke Login</a>
-</div>
-proses_register.php
-<?php
-include 'koneksi.php';
+<!-- 🔥 TAMBAHAN -->
+<p>Belum punya akun?</p>
+<a href="register.php">Daftar di sini</a>
 
-$username = $_POST['username'];
-$password = $_POST['password'];
-$role = $_POST['role'];
-
-// simpan ke database
-mysqli_query($koneksi,"INSERT INTO users(username,password,role) 
-VALUES('$username','$password','$role')");
-
-// redirect ke login
-header("Location: login.php");
-?>
-
+</body>
+</html>
