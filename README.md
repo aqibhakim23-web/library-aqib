@@ -1,33 +1,35 @@
-CREATE DATABASE perpustakaan_db;
-USE perpustakaan_db;
+<link rel="stylesheet" href="style.css">
 
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    password VARCHAR(100) NOT NULL,
-    role ENUM('admin','user') NOT NULL
-);
+<div class="container">
+<h2>Registrasi User</h2>
 
-CREATE TABLE buku (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    judul VARCHAR(100) NOT NULL,
-    pengarang VARCHAR(100),
-    penerbit VARCHAR(100),
-    tahun INT,
-    stok INT
-);
-INSERT INTO buku (judul, pengarang, penerbit, tahun, stok) VALUES
-('Laskar Pelangi', 'Andrea Hirata', 'Bentang', 2005, 5),
-('Bumi', 'Tere Liye', 'Gramedia', 2014, 3);
+<form action="proses_register.php" method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
 
-CREATE TABLE peminjaman (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT,
-    buku_id INT,
-    tanggal_pinjam DATE,
-    tanggal_kembali DATE,
-    status ENUM('dipinjam','dikembalikan') DEFAULT 'dipinjam',
-    
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (buku_id) REFERENCES buku(id)
-);
+    <select name="role">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit">Daftar</button>
+</form>
+
+<a href="login.php" class="back">Kembali ke Login</a>
+</div>
+proses_register.php
+<?php
+include 'koneksi.php';
+
+$username = $_POST['username'];
+$password = $_POST['password'];
+$role = $_POST['role'];
+
+// simpan ke database
+mysqli_query($koneksi,"INSERT INTO users(username,password,role) 
+VALUES('$username','$password','$role')");
+
+// redirect ke login
+header("Location: login.php");
+?>
+
